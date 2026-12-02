@@ -1,0 +1,65 @@
+﻿<Window x:Class="PersonalMovieLibrary.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Личная библиотека фильмов"
+        Height="500"
+        Width="600"
+        WindowStartupLocation="CenterScreen"
+        FontSize="14">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="3*"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="2*"/>
+        </Grid.RowDefinitions>
+        <ListBox ItemsSource="{Binding Movies}"
+                 SelectedItem="{Binding SelectedMovie}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Margin="5">
+                        <StackPanel Margin="5">
+                            <TextBlock Text="{Binding Name}"
+               FontSize="18"/>
+
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Year, StringFormat=Год: {0}}"
+                   Margin="0,0,15,0"/>
+
+                                <TextBlock Text="{Binding Rating, StringFormat=Оценка: {0}/10}"/>
+
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <StackPanel Grid.Row="1"
+                    Margin="5,15,5,5">
+
+            <TextBlock Text="Информация о фильме"
+                       FontSize="20"
+                       Margin="0,0,0,10"/>
+
+            <TextBlock Text="{Binding SelectedMovie.Name, StringFormat=Название: {0}}"
+                       Margin="0,0,0,5"/>
+
+            <TextBlock Text="{Binding SelectedMovie.Director, StringFormat=Режиссёр: {0}}"
+                       Margin="0,0,0,5"/>
+
+            <TextBlock Text="{Binding SelectedMovie.Genre, StringFormat=Жанр: {0}}"
+                       Margin="0,0,0,5"/>
+
+            <TextBlock Text="{Binding SelectedMovie.Year, StringFormat=Год выпуска: {0}}"
+                       Margin="0,0,0,5"/>
+
+            <TextBlock Text="{Binding SelectedMovie.Rating, StringFormat=Моя оценка: {0}/10}"
+                       Margin="0,0,0,5"/>
+
+            <CheckBox Content="Просмотрен"
+                      IsChecked="{Binding SelectedMovie.Status}"
+                      IsEnabled="False"/>
+        </StackPanel>
+    </Grid>
+</Window>
+
