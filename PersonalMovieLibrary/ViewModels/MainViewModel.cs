@@ -23,6 +23,16 @@ namespace PersonalMovieLibrary.ViewModels
 
             SelectedMovie = Movies.FirstOrDefault();
         }
+        public void AddSelectedMovieToLibrary()
+        {
+            if (SelectedMovie == null)
+            {
+                return;
+            }
+            DatabaseService database = new DatabaseService();
+            database.AddToMyLibrary(SelectedMovie.Id);
+        }
     }
 }
+
 

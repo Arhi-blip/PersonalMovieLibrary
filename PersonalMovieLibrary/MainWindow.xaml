@@ -59,6 +59,12 @@
             <CheckBox Content="Просмотрен"
                       IsChecked="{Binding SelectedMovie.Status}"
                       IsEnabled="False"/>
+            <Button Content="добавить Фильм"
+                 Width="230"
+                 Height="35"
+                 HorizontalAlignment="Left"
+                 Margin="0, 10, 0, 0"
+                 Click="AddToLibrary_Click"/>
         </StackPanel>
     </Grid>
 </Window>

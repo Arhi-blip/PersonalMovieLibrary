@@ -17,5 +17,12 @@ namespace PersonalMovieLibrary
             DataContext = new MainViewModel();
 
         }
+        private void AddToLibrary_Click(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is MainViewModel viewModel)
+            {
+                viewModel.AddSelectedMovieToLibrary();
+            }
+        }
     }
 }

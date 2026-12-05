@@ -33,6 +33,18 @@ namespace PersonalMovieLibrary.Data
                 );
             ";
                 command.ExecuteNonQuery();
+                var iibraryCommand = connection.CreateCommand();
+                iibraryCommand.CommandText =
+                @"
+                CREATE TABLE IF NOT EXISTS MyLibrary (
+                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    MovieId INTEGER NOT NULL UNIQUE,
+                    Rating  INTEGER NOT NULL DEFAULT 0,
+                    Starus INTEGER NOT NULL DEFAULT 0,
+                    FOREIGN KEY (MovieId) REFERENCES Movies(Id)
+                );
+            ";
+                iibraryCommand.ExecuteNonQuery();
             }
         }
     public void AddMovie(Movie movie)
@@ -45,7 +57,7 @@ namespace PersonalMovieLibrary.Data
     INSERT INTO Movies (Name, Year, Genre, Director, Rating, Status)
     VALUES ($name, $year, $genre, $director, $rating, $status);"; //поля для таблицы Movies, которые будут заполняться значениями из объекта movie и указываем значения, которые нужно вставить
             //указываем значения, которые нужно вставить в таблицу Movies
-            command.Parameters.AddWithValue("$name", movie.Name);
+            command.Parameters.AddWithValue("$name", movie.Name); 
             command.Parameters.AddWithValue("$year", movie.Year);
             command.Parameters.AddWithValue("$genre", movie.Genre);
             command.Parameters.AddWithValue("$director", movie.Director);
@@ -70,13 +82,13 @@ namespace PersonalMovieLibrary.Data
 
             while (reader.Read())
             {
-                Movie movie = new Movie
+               Movie movie = new Movie
                 {
                     Id = reader.GetInt32(0),
                     Name = reader.GetString(1),
                     Year = reader.GetInt32(2),
                     Genre = reader.GetString(3),
-                    Director = reader.GetString(4)
+                    Director = reader.GetString(4)              
                 };
 
                 movies.Add(movie);
@@ -103,6 +115,22 @@ namespace PersonalMovieLibrary.Data
             }
         }
 
+        public void AddToMyLibrary(int MovieId)
+        {
+            using var connection = new SqliteConnection(_connectionString);
+            connection.Open();
+
+            var command = connection.CreateCommand();
+
+            command.CommandText = @"
+                INSERT OR IGNORE INTO MyLibrary (MovieId)
+                VALUES ($movieId);
+            ";
+
+            command.Parameters.AddWithValue("$movieID", MovieId);
+            command.ExecuteNonQuery();
+        }
 
     }
+
 }
