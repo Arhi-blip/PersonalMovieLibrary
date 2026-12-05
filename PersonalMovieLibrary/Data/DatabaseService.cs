@@ -130,6 +130,10 @@ namespace PersonalMovieLibrary.Data
             command.Parameters.AddWithValue("$movieID", MovieId);
             command.ExecuteNonQuery();
         }
+        public void updert(int MovieId)
+        {
+
+        }
 
     }
 
